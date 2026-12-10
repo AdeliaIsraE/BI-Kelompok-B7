@@ -1,4 +1,4 @@
-const K = D.kpi;
+let D, K; // diisi oleh main.js setelah JSON dibaca
 const css = (n) =>
   getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const f1 = d3.format(",.1f"),
