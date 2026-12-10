@@ -30,6 +30,19 @@
         organisasi adalah asumsi berbasis data publik Olist; target diturunkan
         dari data historis.
       </p>
+
+      <!-- Tooltip Container Global -->
+      <div id="tooltip"></div>
+
+      <!-- TAMBAHAN: MODAL DRILL-DOWN -->
+      <div id="drilldown-modal" class="modal-overlay">
+        <div class="modal-content">
+          <button class="modal-close" onclick="document.getElementById('drilldown-modal').classList.remove('active')">✕</button>
+          <h2 id="modal-title" style="margin-bottom: 16px;">Detail Wilayah</h2>
+          <div id="modal-body"></div>
+        </div>
+      </div>
+
       <nav class="tabs" role="tablist" aria-label="Halaman dashboard">
         <button
           role="tab"
@@ -56,6 +69,8 @@
           Diagnostic
         </button>
       </nav>
+      
+      <!-- TAB 1: EXECUTIVE OVERVIEW (Bersih Tanpa Filter) -->
       <div
         class="panel"
         id="p-overview"
@@ -89,6 +104,8 @@
           </div>
         </section>
       </div>
+
+      <!-- TAB 2: ANALYTICAL VIEW -->
       <div
         class="panel"
         id="p-analitik"
@@ -96,6 +113,31 @@
         aria-labelledby="t-analitik"
         hidden
       >
+        <!-- FILTER KHUSUS TAB ANALYTICAL VIEW -->
+        <div class="filters-bar" style="margin-bottom: 20px;">
+          <div class="filter-group">
+            <label for="f-state-av">Wilayah (State)</label>
+            <select id="f-state-av" class="filter-input">
+              <option value="all">Semua Wilayah</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="f-time-av">Bulan (Mulai Dari)</label>
+            <select id="f-time-av" class="filter-input">
+              <option value="all">Semua Waktu</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="f-cat">Kategori Produk</label>
+            <select id="f-cat" class="filter-input">
+              <option value="all">Semua Kategori</option>
+            </select>
+          </div>
+          <div class="filter-group filter-btn">
+            <button id="btn-reset-av">Reset Filter</button>
+          </div>
+        </div>
+
         <section class="grid g12">
           <div class="card">
             <h2>Alagoas terlambat 24,0%, empat kali lipat São Paulo (5,9%)</h2>
@@ -141,6 +183,8 @@
           </div>
         </section>
       </div>
+
+      <!-- TAB 3: DIAGNOSTIC -->
       <div
         class="panel"
         id="p-diagnostik"
@@ -148,6 +192,19 @@
         aria-labelledby="t-diagnostik"
         hidden
       >
+        <!-- FILTER KHUSUS TAB DIAGNOSTIC -->
+        <div class="filters-bar" style="margin-bottom: 20px;">
+          <div class="filter-group">
+            <label for="f-state-diag">Filter Wilayah (State)</label>
+            <select id="f-state-diag" class="filter-input">
+              <option value="all">Semua Wilayah</option>
+            </select>
+          </div>
+          <div class="filter-group filter-btn">
+            <button id="btn-reset-diag">Reset Filter</button>
+          </div>
+        </div>
+
         <section class="grid g12">
           <div class="card">
             <h2>
@@ -170,6 +227,7 @@
           </div>
         </section>
       </div>
+      
       <footer>
         Sumber: Brazilian E-Commerce Public Dataset by Olist (CC BY-NC-SA 4.0).
         Tugas 1 BI Kelas B, Kelompok 7. Keterlambatan = tanggal diterima &gt;
@@ -177,6 +235,7 @@
       </footer>
     </main>
     <script src="js/helpers.js"></script>
+    <script src="js/tooltip.js"></script>
     <script src="js/kpi.js"></script>
     <script src="js/trend.js"></script>
     <script src="js/state.js"></script>
@@ -184,6 +243,7 @@
     <script src="js/category.js"></script>
     <script src="js/seller.js"></script>
     <script src="js/table.js"></script>
+    <script src="js/store.js"></script>
     <script src="js/main.js"></script>
     <script src="js/tabs.js"></script>
   </body>

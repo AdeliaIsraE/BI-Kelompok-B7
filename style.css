@@ -229,3 +229,152 @@ footer {
 [hidden] {
   display: none !important;
 }
+
+/* =========================================
+   SEMUA TAMBAHAN (FILTER, TOOLTIP, MODAL, KPI)
+   ========================================= */
+
+/* Hover tabel */
+.tb-row:hover {
+  background-color: var(--line);
+  transition: background-color 0.2s;
+}
+
+/* --- 1. STYLE FILTER BAR & DROPDOWN --- */
+.filters-bar {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  background: var(--card);
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  align-items: flex-end;
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+.filter-input {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 14px;
+  min-width: 150px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.filter-input:focus {
+  border-color: var(--ok);
+}
+
+.filter-input option {
+  font-family: "IBM Plex Sans", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Tombol Reset */
+#btn-reset-av, 
+#btn-reset-diag,
+#btn-reset {
+  padding: 9px 16px;
+  cursor: pointer;
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  border-radius: 4px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  transition: opacity 0.2s;
+}
+
+#btn-reset-av:hover, 
+#btn-reset-diag:hover,
+#btn-reset:hover {
+  opacity: 0.8;
+}
+
+/* --- 2. STYLE TOOLTIP --- */
+#tooltip {
+  position: absolute;
+  opacity: 0;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  border: 1px solid var(--line);
+  line-height: 1.4;
+}
+
+/* --- 3. STYLE MODAL DRILL-DOWN --- */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 2000;
+}
+.modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+.modal-content {
+  background: var(--card); 
+  color: var(--ink);
+  padding: 24px; 
+  border-radius: 8px; 
+  width: 450px;
+  font-family: "IBM Plex Sans", sans-serif;
+  border: 1px solid var(--line); 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transform: translateY(20px); transition: transform 0.3s;
+}
+.modal-overlay.active .modal-content { transform: translateY(0); }
+
+#modal-title {
+  font-family: "Bricolage Grotesque", sans-serif;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+
+.modal-close { 
+  float: right; 
+  cursor: pointer; 
+  font-weight: bold; 
+  color: var(--ink); 
+  background: none; 
+  border: none; 
+  font-size: 18px; 
+}
+.modal-close:hover { color: var(--bad); }
+
+/* --- 4. INTERACTIVE KPI CARD --- */
+.kpi-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kpi-card.kpi-hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  cursor: help;
+}

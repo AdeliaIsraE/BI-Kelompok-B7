@@ -1,4 +1,3 @@
-// Memuat data siap pakai hasil ETL (folder data/), lalu menggambar semua grafik.
 const SOURCES = {
   kpi: "kpi",
   month: "monthly",
@@ -17,6 +16,9 @@ async function init() {
     );
     D = Object.fromEntries(keys.map((k, i) => [k, files[i]]));
     K = D.kpi;
+    
+    AppState.data = D;
+
   } catch (err) {
     document
       .querySelector("main")
@@ -27,6 +29,8 @@ async function init() {
     console.error(err);
     return;
   }
+  
+  // Render awal
   renderKpi();
   renderTrend();
   renderState();
@@ -34,5 +38,19 @@ async function init() {
   renderCategory();
   renderSeller();
   renderTable();
+  
+  // Nyalakan Filter Dropdown
+  initFilters();
+
+  // Listener: Setiap filter digeser, render ulang grafik yang butuh update
+  AppState.subscribe((filters) => {
+    renderState(); 
+    renderCategory();
+    renderReview();
+    renderSeller();
+    renderTable();
+    renderTrend(); 
+  });
 }
+
 init();
