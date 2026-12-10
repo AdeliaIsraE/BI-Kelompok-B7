@@ -30,85 +30,152 @@
         organisasi adalah asumsi berbasis data publik Olist; target diturunkan
         dari data historis.
       </p>
-      <section class="grid kpis" id="kpis"></section>
-      <section class="grid g3">
-        <div class="card">
-          <h2>Ketepatan pengiriman</h2>
-          <p>Garis putus-putus: target 92%</p>
-          <div id="c1"></div>
-        </div>
-        <div class="card">
-          <h2>Proporsi review skor 1–2</h2>
-          <p>Garis putus-putus: target 10%</p>
-          <div id="c2"></div>
-        </div>
-        <div class="card">
-          <h2>Durasi pengiriman (hari)</h2>
-          <p>Garis putus-putus: target 12,5 hari</p>
-          <div id="c3"></div>
-        </div>
-      </section>
-      <section class="grid g12">
-        <div class="card">
-          <h2>Keterlambatan per negara bagian pelanggan</h2>
-          <p>
-            Persen pesanan terlambat, diurutkan dari tertinggi. Garis: rata-rata
-            nasional.
-          </p>
-          <div class="leg" id="regleg"></div>
-          <div id="c4"></div>
-        </div>
-        <div style="display: grid; gap: 14px; align-content: start">
+      <nav class="tabs" role="tablist" aria-label="Halaman dashboard">
+        <button
+          role="tab"
+          id="t-overview"
+          aria-controls="p-overview"
+          aria-selected="true"
+        >
+          Executive Overview
+        </button>
+        <button
+          role="tab"
+          id="t-analitik"
+          aria-controls="p-analitik"
+          aria-selected="false"
+        >
+          Analytical View
+        </button>
+        <button
+          role="tab"
+          id="t-diagnostik"
+          aria-controls="p-diagnostik"
+          aria-selected="false"
+        >
+          Diagnostic
+        </button>
+      </nav>
+      <div
+        class="panel"
+        id="p-overview"
+        role="tabpanel"
+        aria-labelledby="t-overview"
+      >
+        <section class="grid kpis" id="kpis"></section>
+        <section class="grid g3">
           <div class="card">
-            <h2>Keterlambatan menggeser skor review</h2>
-            <p>Sebaran skor review (%), pesanan tepat waktu vs terlambat</p>
-            <div class="leg">
-              <span
-                ><i style="background: var(--ok)"></i>Tepat waktu (rata-rata
-                4,29)</span
-              ><span
-                ><i style="background: var(--bad)"></i>Terlambat (rata-rata
-                2,57)</span
-              >
-            </div>
-            <div id="c5"></div>
+            <h2>
+              Ketepatan pengiriman anjlok ke 86,5% saat puncak, di bawah target
+              92%
+            </h2>
+            <p>Garis putus-putus: target 92%</p>
+            <div id="c1"></div>
           </div>
           <div class="card">
-            <h2>Kategori dengan review rendah tertinggi</h2>
+            <h2>
+              Review skor 1–2 naik ke 17,1% saat puncak, jauh di atas target 10%
+            </h2>
+            <p>Garis putus-putus: target 10%</p>
+            <div id="c2"></div>
+          </div>
+          <div class="card">
+            <h2>
+              Pengiriman butuh 15,6 hari saat puncak, 3 hari lebih lama dari
+              normal
+            </h2>
+            <p>Garis putus-putus: target 12,5 hari</p>
+            <div id="c3"></div>
+          </div>
+        </section>
+      </div>
+      <div
+        class="panel"
+        id="p-analitik"
+        role="tabpanel"
+        aria-labelledby="t-analitik"
+        hidden
+      >
+        <section class="grid g12">
+          <div class="card">
+            <h2>Alagoas terlambat 24,0%, empat kali lipat São Paulo (5,9%)</h2>
             <p>
-              Persen review skor 1–2: pesanan tepat waktu vs terlambat (min. 300
-              pesanan)
+              Persen pesanan terlambat, diurutkan dari tertinggi. Garis:
+              rata-rata nasional.
             </p>
-            <div class="leg">
-              <span><i style="background: var(--ok)"></i>Tepat waktu</span
-              ><span><i style="background: var(--bad)"></i>Terlambat</span>
-            </div>
-            <div id="c6"></div>
+            <div class="leg" id="regleg"></div>
+            <div id="c4"></div>
           </div>
-        </div>
-      </section>
-      <section class="grid g12">
-        <div class="card">
-          <h2>Penjual: telat serah ke kurir vs telat sampai ke pelanggan</h2>
-          <p>
-            Setiap titik satu penjual dengan minimal 30 pesanan; ukuran titik =
-            jumlah pesanan. Di atas garis 20% = berkinerja buruk.
-          </p>
-          <div id="c7"></div>
-        </div>
-        <div class="card">
-          <h2>Penjual dengan keterlambatan tertinggi</h2>
-          <p>Id penjual dipersingkat</p>
-          <table id="tb"></table>
-        </div>
-      </section>
+          <div style="display: grid; gap: 14px; align-content: start">
+            <div class="card">
+              <h2>
+                Pesanan terlambat memberi skor 1 pada 46,2% review, vs 6,5% bila
+                tepat waktu
+              </h2>
+              <p>Sebaran skor review (%), pesanan tepat waktu vs terlambat</p>
+              <div class="leg">
+                <span
+                  ><i style="background: var(--ok)"></i>Tepat waktu (rata-rata
+                  4,29)</span
+                ><span
+                  ><i style="background: var(--bad)"></i>Terlambat (rata-rata
+                  2,57)</span
+                >
+              </div>
+              <div id="c5"></div>
+            </div>
+            <div class="card">
+              <h2>
+                Di kategori teratas, keterlambatan melipatgandakan review rendah
+              </h2>
+              <p>
+                Persen review skor 1–2: pesanan tepat waktu vs terlambat (min.
+                300 pesanan)
+              </p>
+              <div class="leg">
+                <span><i style="background: var(--ok)"></i>Tepat waktu</span
+                ><span><i style="background: var(--bad)"></i>Terlambat</span>
+              </div>
+              <div id="c6"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div
+        class="panel"
+        id="p-diagnostik"
+        role="tabpanel"
+        aria-labelledby="t-diagnostik"
+        hidden
+      >
+        <section class="grid g12">
+          <div class="card">
+            <h2>
+              Penjual yang sering telat serah ke kurir cenderung telat sampai,
+              tapi hubungannya tidak kuat
+            </h2>
+            <p>
+              Setiap titik satu penjual dengan minimal 30 pesanan; ukuran titik
+              = jumlah pesanan. Di atas garis 20% = berkinerja buruk.
+            </p>
+            <div id="c7"></div>
+          </div>
+          <div class="card">
+            <h2>
+              Delapan penjual terburuk terlambat 26–35%, lima di antaranya di
+              São Paulo
+            </h2>
+            <p>Id penjual dipersingkat</p>
+            <table id="tb"></table>
+          </div>
+        </section>
+      </div>
       <footer>
         Sumber: Brazilian E-Commerce Public Dataset by Olist (CC BY-NC-SA 4.0).
         Tugas 1 BI Kelas B, Kelompok 7. Keterlambatan = tanggal diterima &gt;
         tanggal estimasi, hanya pesanan berstatus delivered.
       </footer>
     </main>
-    <script src="js/data.js"></script>
     <script src="js/helpers.js"></script>
     <script src="js/kpi.js"></script>
     <script src="js/trend.js"></script>
@@ -118,5 +185,6 @@
     <script src="js/seller.js"></script>
     <script src="js/table.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/tabs.js"></script>
   </body>
 </html>
