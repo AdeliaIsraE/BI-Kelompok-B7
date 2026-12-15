@@ -3,8 +3,7 @@ const AppState = {
   data: {}, 
   filters: {
     state: "all",
-    category: "all",
-    time: "all"
+    category: "all"
   },
   subscribers: [],
   
@@ -20,9 +19,6 @@ const AppState = {
       if(document.getElementById("f-state-av")) document.getElementById("f-state-av").value = value;
       if(document.getElementById("f-state-diag")) document.getElementById("f-state-diag").value = value;
     }
-    if (key === "time" && document.getElementById("f-time-av")) {
-      document.getElementById("f-time-av").value = value;
-    }
     if (key === "category" && document.getElementById("f-cat")) {
       document.getElementById("f-cat").value = value;
     }
@@ -31,12 +27,11 @@ const AppState = {
   },
 
   reset() {
-    this.filters = { state: "all", category: "all", time: "all" };
+    this.filters = { state: "all", category: "all" };
     
     // Reset UI di semua tab
     if(document.getElementById("f-state-av")) document.getElementById("f-state-av").value = "all";
     if(document.getElementById("f-state-diag")) document.getElementById("f-state-diag").value = "all";
-    if(document.getElementById("f-time-av")) document.getElementById("f-time-av").value = "all";
     if(document.getElementById("f-cat")) document.getElementById("f-cat").value = "all";
     
     this.notify();
@@ -85,27 +80,12 @@ function initFilters() {
       .text(d => d);
   }
 
-  // Isi Dropdown Waktu (cuma di AV)
-  if (D.month && document.getElementById("f-time-av")) {
-    const months = D.month.map(d => d[0]);
-    d3.select("#f-time-av")
-      .selectAll("option.time-opt")
-      .data(months)
-      .join("option")
-      .attr("class", "time-opt")
-      .attr("value", d => d)
-      .text(d => d);
-  }
-
   // Pasang Event Listener
   if(document.getElementById("f-state-av")) {
     d3.select("#f-state-av").on("change", (e) => AppState.setFilter("state", e.target.value));
   }
   if(document.getElementById("f-state-diag")) {
     d3.select("#f-state-diag").on("change", (e) => AppState.setFilter("state", e.target.value));
-  }
-  if(document.getElementById("f-time-av")) {
-    d3.select("#f-time-av").on("change", (e) => AppState.setFilter("time", e.target.value));
   }
   if(document.getElementById("f-cat")) {
     d3.select("#f-cat").on("change", (e) => AppState.setFilter("category", e.target.value));

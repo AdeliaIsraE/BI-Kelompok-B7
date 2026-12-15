@@ -58,6 +58,15 @@ def prepare(o, it):
     return d, it, dc
 
 
+def context(o):
+    """Konteks pendukung (B3): jumlah pesanan dan GMV bulanan, di luar canceled/unavailable. Bukan KPI."""
+    o = o.copy()
+    o['ym'] = o.order_purchase_timestamp.dt.strftime('%Y-%m')
+    o = o[(o.ym >= PERIOD[0]) & (o.ym <= PERIOD[1]) & ~o.order_status.isin(['canceled', 'unavailable'])]
+    g = o.groupby('ym').agg(n=('order_id', 'size'), gmv=('order_gmv', 'sum'))
+    return [[k, int(v.n), v.gmv] for k, v in g.iterrows()]
+
+
 def bad_sellers(d, it):
     x = it.drop_duplicates(['order_id', 'seller_id']).merge(d[['order_id', 'ontime']], on='order_id')
     g = x.groupby('seller_id').ontime.agg(n='size', late=lambda s: 1 - s.mean())
@@ -65,7 +74,7 @@ def bad_sellers(d, it):
     return [int((g.late > LATE_LIMIT).sum()), len(g)]
 
 
-def build(d, it, dc, pr, rg, se):
+def build(d, it, dc, pr, rg, se, ctx):
     r = d[d.review_score.notna()]
     pk = lambda df: df[df.peak]
     out = {}
@@ -80,11 +89,21 @@ def build(d, it, dc, pr, rg, se):
     m['low'] = r.groupby('ym').low.mean()
     m['car'] = 1 - dc.groupby('ym').carlate.mean()
     out['monthly'] = [[k, int(v.n), v.otd * 100, v.dur, v.low * 100, v.car * 100] for k, v in m.iterrows()]
+    out['context'] = ctx
     s = d.groupby('customer_state').agg(n=('ontime', 'size'), late=('ontime', lambda x: (1 - x.mean()) * 100),
                                          dur=('dur', 'mean')).reset_index()
+    sp = d.groupby(['customer_state', 'peak']).agg(late=('ontime', lambda x: (1 - x.mean()) * 100),
+                                                   dur=('dur', 'mean')).unstack()
+    sp.columns = [f"{a}_{'p' if b else 'o'}" for a, b in sp.columns]
+    s = s.merge(sp.reset_index(), on='customer_state', how='left')
     s = s.merge(rg, left_on='customer_state', right_on='state_code', how='left')
     log(f'match rate wilayah: {s.region.notna().mean():.0%}')
-    out['state'] = [[a.customer_state, a.region, int(a.n), a.late, a.dur] for a in s.itertuples()]
+    out['state'] = [[a.customer_state, a.region, int(a.n), a.late, a.dur, a.late_p, a.late_o, a.dur_p, a.dur_o]
+                    for a in s.itertuples()]
+    h = d.groupby(['customer_state', 'ym']).agg(n=('ontime', 'size'), late=('ontime', lambda x: (1 - x.mean()) * 100),
+                                                 dur=('dur', 'mean')).reset_index()
+    h = h[h.n >= 10]  # sel dengan <10 pesanan tidak ditampilkan (terlalu noisy)
+    out['heat'] = [[a.customer_state, a.ym, int(a.n), a.late, a.dur] for a in h.itertuples()]
     dist = r.assign(late=~r.ontime).groupby('late').review_score.value_counts(normalize=True).unstack()
     out['review_dist'] = {'ontime': [dist.loc[False, i] * 100 for i in range(1, 6)],
                           'late': [dist.loc[True, i] * 100 for i in range(1, 6)]}
@@ -94,9 +113,11 @@ def build(d, it, dc, pr, rg, se):
     fi = fi.merge(r[['order_id', 'low', 'ontime']], on='order_id').drop_duplicates('order_id')
     c = fi.groupby('product_category_name_en').apply(lambda g: pd.Series({
         'n': len(g), 'low': g.low.mean() * 100,
-        'lowl': g[~g.ontime].low.mean() * 100, 'lowo': g[g.ontime].low.mean() * 100})).reset_index()
+        'lowl': g[~g.ontime].low.mean() * 100, 'lowo': g[g.ontime].low.mean() * 100,
+        'sl': g[g.low & ~g.ontime].shape[0] / max(g.low.sum(), 1) * 100,
+        'nl': int((~g.ontime).sum())})).reset_index()
     c = c[c.n >= MIN_CAT].sort_values('low', ascending=False).head(10)
-    out['category'] = [[a.product_category_name_en, int(a.n), a.low, a.lowo, a.lowl] for a in c.itertuples()]
+    out['category'] = [[a.product_category_name_en, int(a.n), a.low, a.lowo, a.lowl, a.sl, int(a.nl)] for a in c.itertuples()]
     x = it.drop_duplicates(['order_id', 'seller_id']).merge(d[['order_id', 'ontime']], on='order_id') \
           .merge(dc[['order_id', 'carlate']], on='order_id', how='left')
     g = x.groupby('seller_id').agg(n=('ontime', 'size'), late=('ontime', lambda s: (1 - s.mean()) * 100),
@@ -130,7 +151,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     o, it, pr, rg, se = read(Path(a.raw))
     d, it, dc = prepare(o, it)
-    for name, val in build(d, it, dc, pr, rg, se).items():
+    for name, val in build(d, it, dc, pr, rg, se, context(o)).items():
         p = out_dir / f'{name}.json'
         p.write_text(json.dumps(clean(val), separators=(',', ':')), encoding='utf-8')
         log(f'tulis {p} ({p.stat().st_size / 1024:.1f} KB)')
