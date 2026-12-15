@@ -6,6 +6,8 @@ const SOURCES = {
   cat: "category",
   sell: "sellers",
   worst: "worst_sellers",
+  heat: "heat",
+  ctx: "context",
 };
 
 async function init() {
@@ -16,9 +18,8 @@ async function init() {
     );
     D = Object.fromEntries(keys.map((k, i) => [k, files[i]]));
     K = D.kpi;
-    
-    AppState.data = D;
 
+    AppState.data = D;
   } catch (err) {
     document
       .querySelector("main")
@@ -29,27 +30,31 @@ async function init() {
     console.error(err);
     return;
   }
-  
+
   // Render awal
   renderKpi();
+  renderGoals();
+  renderContext();
+  renderHeat();
   renderTrend();
   renderState();
   renderReview();
   renderCategory();
   renderSeller();
   renderTable();
-  
+
   // Nyalakan Filter Dropdown
   initFilters();
 
   // Listener: Setiap filter digeser, render ulang grafik yang butuh update
   AppState.subscribe((filters) => {
-    renderState(); 
+    renderState();
+    renderHeat();
     renderCategory();
     renderReview();
     renderSeller();
     renderTable();
-    renderTrend(); 
+    renderTrend();
   });
 }
 

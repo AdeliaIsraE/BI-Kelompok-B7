@@ -111,16 +111,7 @@ function renderTrend() {
           .attr("fill", d => d[0] === closest[0] ? "var(--ok)" : "transparent");
 
         // Munculin tooltip
-        showTooltip(event, `<b>${closest[0]}</b><br>Nilai: ${fmt(closest[i])}<br><i style="font-size:10px">Klik untuk filter</i>`);
-      })
-      .on("click", function(event) {
-        const mouseX = d3.pointer(event)[0];
-        let closest = M[0], minDist = Infinity;
-        M.forEach(d => {
-          const dist = Math.abs(x(d[0]) - mouseX);
-          if (dist < minDist) { minDist = dist; closest = d; }
-        });
-        AppState.setFilter("time", closest[0]);
+        showTooltip(event, `<b>${closest[0]}</b><br>Nilai: ${fmt(closest[i])}`);
       });
 
     // Sumbu X

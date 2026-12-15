@@ -14,7 +14,9 @@ function initTabs() {
   tabs.forEach((t) => t.addEventListener("click", () => show(t.id.slice(2))));
   tabs.forEach((t, i) =>
     t.addEventListener("keydown", (e) => {
-      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      const k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[
+        e.key
+      ];
       if (!k) return;
       const n = tabs[(i + k + tabs.length) % tabs.length];
       n.focus();
